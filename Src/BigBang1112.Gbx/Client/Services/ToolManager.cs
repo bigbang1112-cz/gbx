@@ -10,9 +10,7 @@ using EnvimixForTmuf;
 using GbxToolAPI;
 using GbxToolAPI.Client;
 using GhostToClip;
-using MapViewerEngine;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-using ReplayViewer;
 using Spike;
 using Spike.Client;
 using System.Diagnostics.CodeAnalysis;
@@ -58,8 +56,6 @@ internal class ToolManager : IToolManager
     {
         AddTool<ClipInputTool, ClipInputToolComponent>(services);
         AddTool<ClipCheckpointTool>(services);
-        //AddTool<ReplayViewerTool, ReplayViewerToolComponent>(services, isProceedComponent: true);
-        //AddTool<MapViewerEngineTool, MapViewerEngineToolComponent>(services, isProceedComponent: true);
         AddTool<DowngraderTool>(services);
         AddTool<GhostToClipTool>(services);
         AddTool<ClipToReplayTool>(services);

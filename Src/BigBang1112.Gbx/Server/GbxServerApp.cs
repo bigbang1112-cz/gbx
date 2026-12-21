@@ -9,7 +9,6 @@ using ClipCheckpoint;
 using ClipInput;
 using Downgrader;
 using GbxToolAPI.Server.Options;
-using MapViewerEngine.Server;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
@@ -242,8 +241,6 @@ internal static class GbxServerApp
                 db.Migrate();
             }
         }
-
-        //services.AddToolServer<MapViewerEngineServer>(config, "MapViewerEngine");
     }
 
     internal static void Middleware(WebApplication app)
@@ -307,8 +304,6 @@ internal static class GbxServerApp
         app.UseToolAssets<ClipCheckpointTool>();
         app.UseToolAssets<DowngraderTool>();
 
-        app.UseToolServer<MapViewerEngineServer>();
-        
         app.UseToolEndpoints();
 
         app.MapRazorPages();

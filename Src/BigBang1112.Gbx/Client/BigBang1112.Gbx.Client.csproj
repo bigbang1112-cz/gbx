@@ -56,9 +56,6 @@
 		<ProjectReference Include="..\..\..\Tools\GhostToClip\GhostToClip\GhostToClip.csproj">
 			<IsTrimmable>false</IsTrimmable>
 		</ProjectReference>
-		<ProjectReference Include="..\..\..\Tools\ReplayViewer\ReplayViewer\ReplayViewer.csproj">
-			<IsTrimmable>false</IsTrimmable>
-		</ProjectReference>
 		<ProjectReference Include="..\..\..\Tools\Spike\Spike.Client\Spike.Client.csproj">
 			<IsTrimmable>false</IsTrimmable>
 		</ProjectReference>

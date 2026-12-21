@@ -26,7 +26,9 @@
 
 	<ItemGroup>
 		<PackageReference Include="AspNet.Security.OAuth.Discord" Version="10.0.0" />
+		<PackageReference Include="Dapper" Version="2.0.123" />
 		<PackageReference Include="GBX.NET.LZO" Version="1.0.4" />
+		<PackageReference Include="GbxToolAPI.Server" Version="1.0.0" />
 		<PackageReference Include="GraphQL-Parser" Version="9.5.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.1" />
 		<PackageReference Include="Microsoft.AspNetCore.SignalR.Protocols.MessagePack" Version="10.0.1" />
@@ -55,7 +57,6 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\..\Generators\BigBang1112.Gbx.Server.Generators\BigBang1112.Gbx.Server.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
-		<ProjectReference Include="..\..\..\Tools\ReplayViewer\MapViewerEngine\MapViewerEngine.Server\MapViewerEngine.Server.csproj" />
 		<ProjectReference Include="..\..\BigBang1112.EssentialsV2\Src\BigBang1112.EssentialsV2.Razor\BigBang1112.EssentialsV2.Razor.csproj" />
 		<ProjectReference Include="..\..\BigBang1112.EssentialsV2\Src\BigBang1112.EssentialsV2\BigBang1112.EssentialsV2.csproj" />
 		<ProjectReference Include="..\Client\BigBang1112.Gbx.Client.csproj" />
