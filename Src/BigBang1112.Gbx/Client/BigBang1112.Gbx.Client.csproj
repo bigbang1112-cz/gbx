@@ -19,11 +19,11 @@
 
 	<ItemGroup>
 		<PackageReference Include="Blazored.LocalStorage" Version="4.5.0" />
-		<PackageReference Include="GBX.NET.LZO" Version="1.0.4" />
-		<PackageReference Include="GbxToolAPI" Version="1.0.9">
+		<PackageReference Include="GBX.NET.LZO" Version="2.1.7" />
+		<PackageReference Include="GbxToolAPI" Version="2.0.1">
 			<IsTrimmable>false</IsTrimmable>
 		</PackageReference>
-		<PackageReference Include="GbxToolAPI.Client" Version="1.0.3" />
+		<PackageReference Include="GbxToolAPI.Client" Version="2.0.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="11.0.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.0" PrivateAssets="all" />

@@ -1,8 +1,7 @@
 ﻿using BigBang1112.Gbx.Server.Exceptions;
-using GBX.NET;
+using GBX.NET.Managers;
 using GraphQLParser.AST;
 using GraphQLParser.Exceptions;
-using System.Diagnostics;
 
 namespace BigBang1112.Gbx.Server.Endpoints.API.V1;
 
@@ -39,38 +38,23 @@ public class GbxEndpoint : IEndpoint
             graphQl = Validate(query, @class);
         }
 
-        var asyncAction = new GameBoxAsyncReadAction()
-        {
-            AfterClassId = (classId, token) =>
-            {
-                token.ThrowIfCancellationRequested();
-
-                if (!NodeManager.TryGetName(classId, out var name))
-                {
-                    throw new GbxApiServerException($"Server issue: unknown class 0x{classId:X8}");
-                }
-
-                name = name.Substring(name.IndexOf(':') + 2); // Will be better to fix it someday
-
-                if (graphQl is null)
-                {
-                    graphQl = Validate(query, name);
-                }
-                else if (!string.Equals(name, @class))
-                {
-                    throw new GbxApiClientException($"Bad request: expected {@class} != actual {name}");
-                }
-
-                return Task.CompletedTask;
-            },
-        };
-        
-        var gbx = await GameBox.ParseAsync(stream, logger: _logger, asyncAction: asyncAction, cancellationToken: cancellationToken);
+        // Validate the query against the class before parsing the whole file
+        var classId = await GBX.NET.Gbx.ParseClassIdAsync(stream, cancellationToken: cancellationToken);
+        var name = ClassManager.GetName(classId)
+            ?? throw new GbxApiServerException($"Server issue: unknown class 0x{classId:X8}");
 
         if (graphQl is null)
         {
-            throw new UnreachableException("Null graphQl. This should not happen.");
+            graphQl = Validate(query, name);
         }
+        else if (!string.Equals(name, @class))
+        {
+            throw new GbxApiClientException($"Bad request: expected {@class} != actual {name}");
+        }
+
+        stream.Position = 0;
+
+        var gbx = GBX.NET.Gbx.Parse(stream, new() { Logger = _logger });
 
         await MapByGraphQlAsync(gbx, graphQl, cancellationToken);
 
@@ -97,7 +81,7 @@ public class GbxEndpoint : IEndpoint
         }
     }
 
-    private Task MapByGraphQlAsync(GameBox gbx, GraphQLDocument graphQl, CancellationToken cancellationToken)
+    private Task MapByGraphQlAsync(GBX.NET.Gbx gbx, GraphQLDocument graphQl, CancellationToken cancellationToken)
     {
         foreach (var node in graphQl.Definitions)
         {

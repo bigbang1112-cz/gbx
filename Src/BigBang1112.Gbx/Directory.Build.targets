@@ -1,0 +1,14 @@
+<Project>
+
+	<!--
+		liblzo2.a is only an input for the WebAssembly native link, it's not needed in the publish output.
+		Both NativeSharpLzo and GbxToolAPI.Client provide it as a content file (also through the tool projects),
+		which fails publish with NETSDK1152.
+	-->
+	<Target Name="RemoveLzoStaticLibraryFromPublish" AfterTargets="ComputeResolvedFilesToPublishList">
+		<ItemGroup>
+			<ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)' == 'liblzo2.a'" />
+		</ItemGroup>
+	</Target>
+
+</Project>

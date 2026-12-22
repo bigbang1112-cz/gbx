@@ -1,5 +1,4 @@
 ﻿using BigBang1112.Gbx.Server.Exceptions;
-using GBX.NET;
 using GraphQLParser.AST;
 
 namespace BigBang1112.Gbx.Server.Models.Gbx;
@@ -44,5 +43,5 @@ public partial class Gbx
 
     public static partial void ValidateClass(IList<ASTNode>? nodes, string className);
 
-    public partial Gbx Map(string className, GameBox value);
+    public partial Gbx Map(string className, GBX.NET.Gbx value);
 }

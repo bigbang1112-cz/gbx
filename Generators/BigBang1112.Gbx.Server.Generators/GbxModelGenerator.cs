@@ -97,7 +97,7 @@ public class GbxModelGenerator : ISourceGenerator
         builder.AppendLine("    }");
         
         builder.AppendLine();
-        builder.AppendLine("    public partial Gbx Map(string className, GBX.NET.GameBox value) => new()");
+        builder.AppendLine("    public partial Gbx Map(string className, GBX.NET.Gbx value) => new()");
         builder.AppendLine("    {");
         builder.AppendLine("        Class = className,");
         builder.AppendLine("        Node = value.Node is null ? null : className switch");
@@ -346,7 +346,9 @@ public class GbxModelGenerator : ISourceGenerator
 
         builder.AppendLine(" value)");
         builder.AppendLine(indent + 1, "{");
-        builder.AppendLine(indent + 2, "return new();");
+        builder.AppendLine(indent + 2, typeSymbol.IsAbstract
+            ? "throw new NotSupportedException();"
+            : "return new();");
         builder.AppendLine(indent + 1, "}");
 
         foreach (var innerTypeSymbol in typeSymbol.GetTypeMembers())

@@ -1,4 +1,4 @@
-﻿@using GBX.NET;
+﻿@using GBX.NET.Engines.MwFoundations;
 @using GbxToolAPI;
 @using System.IO.Compression;
 @using System.Text.Json;
@@ -230,18 +230,9 @@
 
     private string? GetToolOutputFileName(object output)
     {
-        var type = output.GetType();
-
-        if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(NodeFile<>))
+        if (NodeOutput.TryCreate(output, out var nodeOutput))
         {
-            var fileName = type.GetProperty(nameof(NodeFile<Node>.FileName))?.GetValue(output)?.ToString();
-
-            if (fileName is null)
-            {
-                return null;
-            }
-
-            return fileName;
+            return output is CMwNod ? NodeOutput.GetDefaultFileName(nodeOutput.Node) : nodeOutput.FileName;
         }
 
         if (output is BinFile binFile)
@@ -249,22 +240,13 @@
             return binFile.FileName ?? Guid.NewGuid() + ".dat";
         }
 
-        if (output is Node node)
-        {
-            return NodeManager.GetGbxExtensions(node.Id).FirstOrDefault() + ".Gbx";
-        }
-
         return output?.ToString();
     }
 
     private bool IsOutputForManiaPlanet(object output)
     {
-        var type = output.GetType();
-
-        if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(NodeFile<>))
+        if (NodeOutput.TryCreate(output, out var nodeOutput) && nodeOutput.IsManiaPlanet is bool isManiaPlanet)
         {
-            var isManiaPlanet = (bool)(type.GetProperty(nameof(NodeFile<Node>.IsManiaPlanet))?.GetValue(output) ?? false);
-
             if (!ProducedManiaPlanetFiles)
             {
                 ProducedManiaPlanetFiles = isManiaPlanet;
@@ -315,16 +297,9 @@
 
                 using var entryStream = zip.CreateEntry(individualFileName).Open();
 
-                var itemType = item.GetType();
-
-                if (itemType.IsGenericType && itemType.GetGenericTypeDefinition() == typeof(NodeFile<>))
+                if (NodeOutput.TryCreate(item, out var nodeOutput))
                 {
-                    var node = (Node)(itemType.GetProperty(nameof(NodeFile<Node>.Node))?.GetValue(item) ?? throw new Exception("NodeFile.Node is null!"));
-                    node.Save(entryStream); // IDRemap needs to be addressed
-                }
-                else if (item is Node node)
-                {
-                    node.Save(entryStream); // IDRemap needs to be addressed
+                    nodeOutput.Save(entryStream, GbxSelection);
                 }
                 else if (item is BinFile binFile)
                 {
@@ -369,34 +344,17 @@
                     continue;
                 }
 
-                var itemType = item.GetType();
-
-                if (itemType.IsGenericType && itemType.GetGenericTypeDefinition() == typeof(NodeFile<>))
+                if (NodeOutput.TryCreate(item, out var nodeOutput))
                 {
-                    var node = (Node)(itemType.GetProperty(nameof(NodeFile<Node>.Node))?.GetValue(item) ?? throw new Exception("NodeFile.Node is null!"));
-
                     if (zipArchive is null)
                     {
-                        node.Save(ms); // IDRemap needs to be addressed
+                        nodeOutput.Save(ms, GbxSelection);
                         fileName = shortFileName;
                     }
                     else
                     {
                         using var entryStream = zipArchive.CreateEntry(shortFileName).Open();
-                        node.Save(entryStream); // IDRemap needs to be addressed
-                    }
-                }
-                else if (item is Node node)
-                {
-                    if (zipArchive is null)
-                    {
-                        node.Save(ms); // IDRemap needs to be addressed
-                        fileName = shortFileName;
-                    }
-                    else
-                    {
-                        using var entryStream = zipArchive.CreateEntry(shortFileName).Open();
-                        node.Save(entryStream); // IDRemap needs to be addressed
+                        nodeOutput.Save(entryStream, GbxSelection);
                     }
                 }
                 else if (item is BinFile binFile)
@@ -444,17 +402,9 @@
                     continue;
                 }
 
-                var itemType = item.GetType();
-
-                if (itemType.IsGenericType && itemType.GetGenericTypeDefinition() == typeof(NodeFile<>))
+                if (NodeOutput.TryCreate(item, out var nodeOutput))
                 {
-                    var node = (Node)(itemType.GetProperty(nameof(NodeFile<Node>.Node))?.GetValue(item) ?? throw new Exception("NodeFile.Node is null!"));
-
-                    GbxService.Gbxs.Add(new GbxModel(shortFileName, node.ToGbx()));
-                }
-                else if (item is Node node)
-                {
-                    GbxService.Gbxs.Add(new GbxModel(shortFileName, node.ToGbx()));
+                    GbxService.Gbxs.Add(new GbxModel(shortFileName, nodeOutput.ToGbx(GbxSelection)));
                 }
             }
         }

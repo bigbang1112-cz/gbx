@@ -1,6 +1,5 @@
 ﻿using BigBang1112.Gbx.Client.Attributes;
 using GBX.NET.Engines.Game;
-using GBX.NET.Exceptions;
 using GbxToolAPI;
 using TmEssentials;
 
@@ -25,7 +24,7 @@ public static class WorkflowFunctions
     {
         if (replay.Challenge is null)
         {
-            throw new HeaderOnlyParseLimitationException();
+            throw new InvalidOperationException("Map is not available in the replay.");
         }
 
         return new NodeFile<CGameCtnChallenge>(replay.Challenge, Formatter.FormatAsFileName(replay.Challenge), GameVersion.IsManiaPlanet(replay.Challenge));
@@ -34,20 +33,18 @@ public static class WorkflowFunctions
     [ButtonName("Extract map binary")]
     public static byte[] ExtractMapBinary(CGameCtnReplayRecord replay)
     {
-        return replay.ChallengeData ?? throw new HeaderOnlyParseLimitationException();
+        return replay.ChallengeGbxData?.Data ?? throw new InvalidOperationException("Map is not available in the replay.");
     }
 
     [ButtonName("Extract embedded data")]
     public static BinFile? ExtractEmbeddedData(CGameCtnChallenge map)
     {
-        using var ms = new MemoryStream();
-
-        if (!map.ExtractOriginalEmbedZip(ms))
+        if (map.EmbeddedZipData is not { Length: > 0 } data)
         {
             return null;
         }
 
-        return new(Data: ms.ToArray(), FileName: $"{TextFormatter.Deformat(map.MapName)}-embed.zip");
+        return new(Data: data, FileName: $"{TextFormatter.Deformat(map.MapName)}-embed.zip");
     }
 
     [ButtonName("Extract ghosts")]

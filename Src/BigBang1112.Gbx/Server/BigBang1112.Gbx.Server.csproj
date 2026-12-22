@@ -27,7 +27,7 @@
 	<ItemGroup>
 		<PackageReference Include="AspNet.Security.OAuth.Discord" Version="11.0.0" />
 		<PackageReference Include="Dapper" Version="2.0.123" />
-		<PackageReference Include="GBX.NET.LZO" Version="1.0.4" />
+		<PackageReference Include="GBX.NET.LZO" Version="2.1.7" />
 		<PackageReference Include="GbxToolAPI.Server" Version="1.0.0" />
 		<PackageReference Include="GraphQL-Parser" Version="9.5.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="11.0.0" />
