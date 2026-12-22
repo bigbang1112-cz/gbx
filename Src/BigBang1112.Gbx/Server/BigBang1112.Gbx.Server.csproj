@@ -1,7 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+<Project Sdk="Microsoft.NET.Sdk.Web">
 
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Version>1.0.2</Version>
@@ -25,12 +25,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="AspNet.Security.OAuth.Discord" Version="10.0.0" />
+		<PackageReference Include="AspNet.Security.OAuth.Discord" Version="11.0.0" />
 		<PackageReference Include="Dapper" Version="2.0.123" />
 		<PackageReference Include="GBX.NET.LZO" Version="1.0.4" />
 		<PackageReference Include="GbxToolAPI.Server" Version="1.0.0" />
 		<PackageReference Include="GraphQL-Parser" Version="9.5.0" />
-		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.1" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="11.0.0" />
 		<PackageReference Include="Microsoft.AspNetCore.SignalR.Protocols.MessagePack" Version="10.0.1" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.11" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.11" />
