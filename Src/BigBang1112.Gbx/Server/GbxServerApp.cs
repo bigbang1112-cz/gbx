@@ -57,14 +57,6 @@ internal static class GbxServerApp
                     
                     options.Events.OnRedirectToLogin = async context =>
                     {
-                        var autoLogin = config.GetValue<bool>("AutoLogin");
-
-                        if (!autoLogin && context.Request.Path.StartsWithSegments("/api/v1/identity"))
-                        {
-                            context.Response.StatusCode = 401;
-                            return;
-                        }
-
                         var claims = new List<Claim>
                         {
                             new Claim(ClaimTypes.Name, Shared.Constants.Developer),
@@ -74,11 +66,6 @@ internal static class GbxServerApp
                         
                         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                         await context.HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity), context.Properties);
-
-                        if (autoLogin && context.Request.Path.StartsWithSegments("/api/v1/identity"))
-                        {
-                            context.Response.Redirect("/api/v1/identity");
-                        }
                     };
                 });
         }
@@ -116,16 +103,6 @@ internal static class GbxServerApp
                     options.Events.OnTicketReceived = DiscordAuthentication.TicketReceived;
                 });
         }
-
-        services.AddHttpClient(Constants.MxTrack, client =>
-        {
-            client.DefaultRequestHeaders.Add("User-Agent", "Gbx Web Tools by BigBang1112 (Map.Gbx request)");
-        });
-
-        services.AddHttpClient(Constants.MxReplay, client =>
-        {
-            client.DefaultRequestHeaders.Add("User-Agent", "Gbx Web Tools by BigBang1112 (Replay.Gbx request)");
-        });
 
         services.AddSignalR(options =>
         {

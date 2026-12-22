@@ -1,5 +1,4 @@
-﻿@using System.Security.Claims;
-@using Toolbelt.Blazor.PWA.Updater;
+﻿@using Toolbelt.Blazor.PWA.Updater;
 
 @inherits LayoutComponentBase
 
@@ -22,15 +21,6 @@
             </h1>
         </div>
         <div>
-            <AuthorizeView>
-                <Authorized>
-                    <span style="padding: 0 10px;">Logged as @context.User.Claims.FirstOrDefault(x => x.Type == ClaimTypes.Name)?.Value</span>
-                    <LogoutButton></LogoutButton>
-                </Authorized>
-                <NotAuthorized>
-                    <LoginButton></LoginButton>
-                </NotAuthorized>
-            </AuthorizeView>
             <a class="donate" href="https://www.paypal.com/paypalme/bigbang1112" target="_blank">
                 Donate
             </a>
